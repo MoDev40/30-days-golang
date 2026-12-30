@@ -52,19 +52,16 @@ func fizzBuzz(){
 
 func evenSum(){
 	sum := 0
-	for i:= 0; i <= 100; i++ {
-		if i % 2 == 0 {
-			sum = sum + i
-		}
+	for i := 2; i <= 100; i += 2 {
+		sum += i
 	}
 	fmt.Println("Even Sum:",sum)
 }
 
 func timesTable(){
 	n := 7
-	for i:=0;i<=10;i++ {
-		times := n * i
-		fmt.Printf("%v Times %v = %v\n",n,i,times)
+	for i:=1;i<=10;i++ {
+		fmt.Printf("%d x %d = %d\n", n, i, n*i)
 	}
 }
 
