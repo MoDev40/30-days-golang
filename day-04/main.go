@@ -17,13 +17,7 @@ func warmUp() {
 }
 
 func getStars(n int) string {
-	var star strings.Builder
-	i := 0
-	for i < n {
-		i++
-		star.WriteString("*")
-	}
-	return star.String()
+	return strings.Repeat("*", n)
 }
 
 func starTriangle(){
@@ -47,7 +41,7 @@ func guessGame(){
 		fmt.Print("Enter a number: ")
 		fmt.Scan(&guess)
 		if guess == secret{
-		  fmt.Println("Game over you win:",secret)
+			fmt.Println("Game over, the number was:", secret)
 			break
 		}
 		switch{
