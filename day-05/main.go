@@ -19,17 +19,18 @@ func order(qty int, price float64) (float64, error) {
 func minMax(a, b int) (int, int) {
 	if a < b {
 		return a, b
-	} else {
-		return b, a
 	}
+	return b, a
 }
 
 func factorial(n int) (int, error) {
 	switch {
 	case n < 0:
-		return 0, errors.New("number must be positive")
+		return 0, errors.New("number must not be negative")
 	case n == 0:
 		return 1, nil
+	case n > 20:
+		return 0, errors.New("number too large")
 	}
 	fact, err := factorial(n - 1)
 	if err != nil {
@@ -59,7 +60,7 @@ func main() {
 	}
 	a, b := minMax(109, 9)
 	fmt.Println("Min:", a, "Max:", b)
-	fact, er := factorial(5)
+	fact, er := factorial(25)
 	fmt.Println("Factorial:", fact, "Error:", er)
-	fmt.Println("Doubled:",apply(5,double))
+	fmt.Println("Doubled:", apply(5, double))
 }
